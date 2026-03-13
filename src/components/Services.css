@@ -1,0 +1,135 @@
+.bg-light {
+  background-color: var(--bg-light);
+  position: relative;
+  overflow: hidden;
+  padding: 6rem 0;
+}
+
+/* Background subtle abstract lines/dots mimicking template */
+.bg-light::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  background-image: radial-gradient(circle at top left, rgba(219, 39, 119, 0.05) 0%, transparent 40%),
+                    radial-gradient(circle at bottom right, rgba(30, 58, 138, 0.05) 0%, transparent 40%);
+  z-index: 0;
+}
+
+.services-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.services-header .label-title {
+  color: var(--text-light);
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.services-header .section-title {
+  color: var(--text-dark);
+}
+
+.services-finoza-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 1200px) {
+  .services-finoza-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .services-finoza-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.finoza-card {
+  background: var(--white);
+  border-radius: var(--border-radius-lg);
+  padding: 3rem 2rem 2.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.finoza-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Finoza template circle icon at top of card */
+.card-top-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(30,58,138,0.1), rgba(219,39,119,0.1));
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: var(--transition);
+}
+
+.finoza-card:hover .card-top-icon {
+  background: var(--secondary);
+  color: var(--white);
+  transform: scale(1.1);
+}
+
+.finoza-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.finoza-card-desc {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.card-arrow-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  transition: var(--transition);
+}
+
+.finoza-card:hover .card-arrow-link {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--white);
+}
+
+.justify-center {
+  justify-content: center;
+}

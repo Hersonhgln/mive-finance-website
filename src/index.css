@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  /* Colors */
+  --primary: #1e3a8a; /* Deep blue */
+  --primary-light: #3b82f6; 
+  --primary-dark: #1e40af;
+  --bg-dark: #0a1128; /* Very deep blue for hero */
+  
+  --secondary: #db2777; /* Magenta/Pink from flyer */
+  --secondary-light: #f472b6;
+  
+  --bg-color: #ffffff; 
+  --bg-light: #f1f5f9; /* Slate 100 for light sections */
+  
+  --text-dark: #0f172a;
+  --text-body: #475569;
+  --text-light: #94a3b8;
+  --white: #ffffff;
+  --border: #e2e8f0;
+
+  /* Typography */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Spacing */
+  --spacing-section: 6rem;
+  
+  /* Utilities */
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-lg: 32px;
+  
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 10px 20px -5px rgba(0,0,0,0.05); /* Softer shadows like template */
+  --shadow-lg: 0 20px 40px -10px rgba(0,0,0,0.08);
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-body);
+  background-color: var(--bg-color);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Utility Classes */
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: var(--spacing-section) 0;
+  width: 100%;
+}
+
+.section > .container {
+  width: 100%;
+}
+
+.label-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--secondary);
+  text-transform: capitalize;
+  margin-bottom: 1rem;
+}
+
+.label-line {
+  width: 30px;
+  height: 2px;
+  background-color: var(--secondary);
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-dark);
+}
+
+.section-title.center {
+  text-align: center;
+}
+
+/* Template Pill Button Style */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: var(--transition);
+  gap: 1rem;
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--secondary);
+  color: var(--white);
+}
+
+.btn-primary .btn-icon {
+  color: var(--secondary);
+}
+
+.btn-primary:hover {
+  background-color: #be185d;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(219, 39, 119, 0.4);
+}
+
+.btn-blue {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-blue .btn-icon {
+  color: var(--primary);
+}
+
+.btn-blue:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(30, 58, 138, 0.4);
+}
+
+.text-gradient {
+  color: var(--secondary);
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2.2rem;
+  }
+}

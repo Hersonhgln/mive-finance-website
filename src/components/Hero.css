@@ -1,0 +1,257 @@
+.hero {
+  position: relative;
+  padding: 8rem 0 4rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-dark); /* Very dark blue from generic template interpretation */
+  color: var(--white);
+  overflow: hidden;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 600px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.label-line-white {
+  width: 40px;
+  height: 2px;
+  background-color: var(--secondary);
+}
+
+.label-text {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+
+.hero-title .highlight-text {
+  color: var(--white); /* Keep white or switch to secondary? Finoza uses green, let's use secondary or primary-light. We'll use white for now, Finoza is full white almost. */
+  font-weight: 800;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: var(--text-light); /* Lighter gray for dark background */
+  margin-bottom: 3rem;
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+  }
+  
+  .hero-content {
+    margin: 0 auto;
+    padding-top: 4rem;
+  }
+  
+  .hero-label {
+    justify-content: center;
+  }
+  
+  .hero-title {
+    font-size: 3rem;
+  }
+  
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Graphic side */
+.hero-visual {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 1;
+}
+
+.hero-graphics {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+}
+
+.graphic-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110%;
+  background-color: var(--secondary); /* The big green circle in Finoza becomes Magenta */
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  z-index: 0;
+}
+
+.hero-image-container {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+
+.hero-img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--border-radius-lg);
+}
+
+/* Floating Cards mimicking Finoza */
+.floating-card {
+  position: absolute;
+  background: var(--white);
+  border-radius: var(--border-radius-md);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  z-index: 2;
+  color: var(--text-dark);
+}
+
+.trust-card {
+  top: 30%;
+  left: -40px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.capital-card {
+  bottom: 20%;
+  right: -30px;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.card-avatars {
+  display: flex;
+  position: relative;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
+  border: 2px solid var(--white);
+}
+
+.avatar:nth-child(2) {
+  margin-left: -15px;
+}
+
+.bg-blue { background-color: var(--primary); }
+.bg-pink { background-color: var(--secondary); }
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-text strong, .capital-amount {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.card-text span {
+  font-size: 0.8rem;
+  color: var(--text-body);
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 35px;
+}
+
+.bar {
+  width: 8px;
+  background-color: var(--secondary);
+  border-radius: 4px 4px 0 0;
+}
+
+.bar-1 { height: 15px; }
+.bar-2 { height: 25px; }
+.bar-3 { height: 35px; }
+
+/* Dot Matrix */
+.dot-matrix {
+  position: absolute;
+  bottom: -40px;
+  left: -20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--white);
+  border-radius: 50%;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+  }
+  .hero-img {
+    height: 400px;
+  }
+  .floating-card {
+    transform: scale(0.85);
+  }
+  .trust-card { left: -10px; }
+  .capital-card { right: -10px; }
+}
